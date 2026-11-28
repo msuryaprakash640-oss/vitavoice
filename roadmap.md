@@ -1,11 +1,9 @@
-# VitaVoice: remove authentication
+# VitaVoice: expand the Indian food catalogue
 
-Preserve the existing UI, speech, tracking, history, analytics, recommendations, languages, and responsive design.
+Preserve existing entries, nutrition calculations, AI extraction, manual logging, local storage, languages, and UI.
 
-- [x] Audit all authentication, routing, persistence, and AI recommendation paths.
-- [x] Remove login/signup/reset UI, routes, guards, redirects, and sign-out controls.
-- [x] Make Get Started and every dashboard URL open directly, including after refresh.
-- [x] Keep food, activity, profile, history, and settings durable without an account using private browser storage.
-- [x] Keep AI recommendations functional without exposing private credentials.
-- [x] Update focused tests for public routing and account-free persistence.
-- [x] Verify Get Started, direct dashboard URLs, refresh, navigation, local persistence, and the existing test suite.
+- [ ] Audit the current food references, extraction flow, and manual food selection.
+- [ ] Add diverse North, South, East, West, and Northeast Indian foods with home-style serving sizes and complete nutrition estimates.
+- [ ] Improve local and AI-assisted recognition without duplicates or changing reference nutrition into model output.
+- [ ] Add focused tests for preserved entries, regional coverage, aliases, serving units, and macro calculations.
+- [ ] Run the test suite and verify representative AI food logging in the app.
