@@ -10,118 +10,96 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedShellRouteImport } from './routes/_authenticated/_shell'
-import { Route as AuthenticatedShellAnalyticsRouteImport } from './routes/_authenticated/_shell/analytics'
-import { Route as AuthenticatedShellDashboardRouteImport } from './routes/_authenticated/_shell/dashboard'
-import { Route as AuthenticatedShellExerciseRouteImport } from './routes/_authenticated/_shell/exercise'
-import { Route as AuthenticatedShellFoodRouteImport } from './routes/_authenticated/_shell/food'
-import { Route as AuthenticatedShellHistoryRouteImport } from './routes/_authenticated/_shell/history'
-import { Route as AuthenticatedShellRecommendationsRouteImport } from './routes/_authenticated/_shell/recommendations'
-import { Route as AuthenticatedShellSettingsRouteImport } from './routes/_authenticated/_shell/settings'
+import { Route as ShellRouteImport } from './routes/_shell'
+import { Route as ShellAnalyticsRouteImport } from './routes/_shell/analytics'
+import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
+import { Route as ShellExerciseRouteImport } from './routes/_shell/exercise'
+import { Route as ShellFoodRouteImport } from './routes/_shell/food'
+import { Route as ShellHistoryRouteImport } from './routes/_shell/history'
+import { Route as ShellRecommendationsRouteImport } from './routes/_shell/recommendations'
+import { Route as ShellSettingsRouteImport } from './routes/_shell/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedShellRoute = AuthenticatedShellRouteImport.update({
+const ShellRoute = ShellRouteImport.update({
   id: '/_shell',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedShellAnalyticsRoute =
-  AuthenticatedShellAnalyticsRouteImport.update({
-    id: '/analytics',
-    path: '/analytics',
-    getParentRoute: () => AuthenticatedShellRoute,
-  } as any)
-const AuthenticatedShellDashboardRoute =
-  AuthenticatedShellDashboardRouteImport.update({
-    id: '/dashboard',
-    path: '/dashboard',
-    getParentRoute: () => AuthenticatedShellRoute,
-  } as any)
-const AuthenticatedShellExerciseRoute =
-  AuthenticatedShellExerciseRouteImport.update({
-    id: '/exercise',
-    path: '/exercise',
-    getParentRoute: () => AuthenticatedShellRoute,
-  } as any)
-const AuthenticatedShellFoodRoute = AuthenticatedShellFoodRouteImport.update({
+const ShellAnalyticsRoute = ShellAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellDashboardRoute = ShellDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellExerciseRoute = ShellExerciseRouteImport.update({
+  id: '/exercise',
+  path: '/exercise',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellFoodRoute = ShellFoodRouteImport.update({
   id: '/food',
   path: '/food',
-  getParentRoute: () => AuthenticatedShellRoute,
+  getParentRoute: () => ShellRoute,
 } as any)
-const AuthenticatedShellHistoryRoute =
-  AuthenticatedShellHistoryRouteImport.update({
-    id: '/history',
-    path: '/history',
-    getParentRoute: () => AuthenticatedShellRoute,
-  } as any)
-const AuthenticatedShellRecommendationsRoute =
-  AuthenticatedShellRecommendationsRouteImport.update({
-    id: '/recommendations',
-    path: '/recommendations',
-    getParentRoute: () => AuthenticatedShellRoute,
-  } as any)
-const AuthenticatedShellSettingsRoute =
-  AuthenticatedShellSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthenticatedShellRoute,
-  } as any)
+const ShellHistoryRoute = ShellHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellRecommendationsRoute = ShellRecommendationsRouteImport.update({
+  id: '/recommendations',
+  path: '/recommendations',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellSettingsRoute = ShellSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => ShellRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/analytics': typeof AuthenticatedShellAnalyticsRoute
-  '/dashboard': typeof AuthenticatedShellDashboardRoute
-  '/exercise': typeof AuthenticatedShellExerciseRoute
-  '/food': typeof AuthenticatedShellFoodRoute
-  '/history': typeof AuthenticatedShellHistoryRoute
-  '/recommendations': typeof AuthenticatedShellRecommendationsRoute
-  '/settings': typeof AuthenticatedShellSettingsRoute
+  '/analytics': typeof ShellAnalyticsRoute
+  '/dashboard': typeof ShellDashboardRoute
+  '/exercise': typeof ShellExerciseRoute
+  '/food': typeof ShellFoodRoute
+  '/history': typeof ShellHistoryRoute
+  '/recommendations': typeof ShellRecommendationsRoute
+  '/settings': typeof ShellSettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/analytics': typeof AuthenticatedShellAnalyticsRoute
-  '/dashboard': typeof AuthenticatedShellDashboardRoute
-  '/exercise': typeof AuthenticatedShellExerciseRoute
-  '/food': typeof AuthenticatedShellFoodRoute
-  '/history': typeof AuthenticatedShellHistoryRoute
-  '/recommendations': typeof AuthenticatedShellRecommendationsRoute
-  '/settings': typeof AuthenticatedShellSettingsRoute
+  '/analytics': typeof ShellAnalyticsRoute
+  '/dashboard': typeof ShellDashboardRoute
+  '/exercise': typeof ShellExerciseRoute
+  '/food': typeof ShellFoodRoute
+  '/history': typeof ShellHistoryRoute
+  '/recommendations': typeof ShellRecommendationsRoute
+  '/settings': typeof ShellSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/_authenticated/_shell': typeof AuthenticatedShellRouteWithChildren
-  '/_authenticated/_shell/analytics': typeof AuthenticatedShellAnalyticsRoute
-  '/_authenticated/_shell/dashboard': typeof AuthenticatedShellDashboardRoute
-  '/_authenticated/_shell/exercise': typeof AuthenticatedShellExerciseRoute
-  '/_authenticated/_shell/food': typeof AuthenticatedShellFoodRoute
-  '/_authenticated/_shell/history': typeof AuthenticatedShellHistoryRoute
-  '/_authenticated/_shell/recommendations': typeof AuthenticatedShellRecommendationsRoute
-  '/_authenticated/_shell/settings': typeof AuthenticatedShellSettingsRoute
+  '/_shell': typeof ShellRouteWithChildren
+  '/_shell/analytics': typeof ShellAnalyticsRoute
+  '/_shell/dashboard': typeof ShellDashboardRoute
+  '/_shell/exercise': typeof ShellExerciseRoute
+  '/_shell/food': typeof ShellFoodRoute
+  '/_shell/history': typeof ShellHistoryRoute
+  '/_shell/recommendations': typeof ShellRecommendationsRoute
+  '/_shell/settings': typeof ShellSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
     | '/analytics'
     | '/dashboard'
     | '/exercise'
@@ -132,7 +110,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
     | '/analytics'
     | '/dashboard'
     | '/exercise'
@@ -143,22 +120,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
-    | '/auth'
-    | '/_authenticated/_shell'
-    | '/_authenticated/_shell/analytics'
-    | '/_authenticated/_shell/dashboard'
-    | '/_authenticated/_shell/exercise'
-    | '/_authenticated/_shell/food'
-    | '/_authenticated/_shell/history'
-    | '/_authenticated/_shell/recommendations'
-    | '/_authenticated/_shell/settings'
+    | '/_shell'
+    | '/_shell/analytics'
+    | '/_shell/dashboard'
+    | '/_shell/exercise'
+    | '/_shell/food'
+    | '/_shell/history'
+    | '/_shell/recommendations'
+    | '/_shell/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
+  ShellRoute: typeof ShellRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -170,118 +144,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
+    '/_shell': {
+      id: '/_shell'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      preLoaderRoute: typeof ShellRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/_shell': {
-      id: '/_authenticated/_shell'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedShellRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/_shell/analytics': {
-      id: '/_authenticated/_shell/analytics'
+    '/_shell/analytics': {
+      id: '/_shell/analytics'
       path: '/analytics'
       fullPath: '/analytics'
-      preLoaderRoute: typeof AuthenticatedShellAnalyticsRouteImport
-      parentRoute: typeof AuthenticatedShellRoute
+      preLoaderRoute: typeof ShellAnalyticsRouteImport
+      parentRoute: typeof ShellRoute
     }
-    '/_authenticated/_shell/dashboard': {
-      id: '/_authenticated/_shell/dashboard'
+    '/_shell/dashboard': {
+      id: '/_shell/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedShellDashboardRouteImport
-      parentRoute: typeof AuthenticatedShellRoute
+      preLoaderRoute: typeof ShellDashboardRouteImport
+      parentRoute: typeof ShellRoute
     }
-    '/_authenticated/_shell/exercise': {
-      id: '/_authenticated/_shell/exercise'
+    '/_shell/exercise': {
+      id: '/_shell/exercise'
       path: '/exercise'
       fullPath: '/exercise'
-      preLoaderRoute: typeof AuthenticatedShellExerciseRouteImport
-      parentRoute: typeof AuthenticatedShellRoute
+      preLoaderRoute: typeof ShellExerciseRouteImport
+      parentRoute: typeof ShellRoute
     }
-    '/_authenticated/_shell/food': {
-      id: '/_authenticated/_shell/food'
+    '/_shell/food': {
+      id: '/_shell/food'
       path: '/food'
       fullPath: '/food'
-      preLoaderRoute: typeof AuthenticatedShellFoodRouteImport
-      parentRoute: typeof AuthenticatedShellRoute
+      preLoaderRoute: typeof ShellFoodRouteImport
+      parentRoute: typeof ShellRoute
     }
-    '/_authenticated/_shell/history': {
-      id: '/_authenticated/_shell/history'
+    '/_shell/history': {
+      id: '/_shell/history'
       path: '/history'
       fullPath: '/history'
-      preLoaderRoute: typeof AuthenticatedShellHistoryRouteImport
-      parentRoute: typeof AuthenticatedShellRoute
+      preLoaderRoute: typeof ShellHistoryRouteImport
+      parentRoute: typeof ShellRoute
     }
-    '/_authenticated/_shell/recommendations': {
-      id: '/_authenticated/_shell/recommendations'
+    '/_shell/recommendations': {
+      id: '/_shell/recommendations'
       path: '/recommendations'
       fullPath: '/recommendations'
-      preLoaderRoute: typeof AuthenticatedShellRecommendationsRouteImport
-      parentRoute: typeof AuthenticatedShellRoute
+      preLoaderRoute: typeof ShellRecommendationsRouteImport
+      parentRoute: typeof ShellRoute
     }
-    '/_authenticated/_shell/settings': {
-      id: '/_authenticated/_shell/settings'
+    '/_shell/settings': {
+      id: '/_shell/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedShellSettingsRouteImport
-      parentRoute: typeof AuthenticatedShellRoute
+      preLoaderRoute: typeof ShellSettingsRouteImport
+      parentRoute: typeof ShellRoute
     }
   }
 }
 
-interface AuthenticatedShellRouteChildren {
-  AuthenticatedShellAnalyticsRoute: typeof AuthenticatedShellAnalyticsRoute
-  AuthenticatedShellDashboardRoute: typeof AuthenticatedShellDashboardRoute
-  AuthenticatedShellExerciseRoute: typeof AuthenticatedShellExerciseRoute
-  AuthenticatedShellFoodRoute: typeof AuthenticatedShellFoodRoute
-  AuthenticatedShellHistoryRoute: typeof AuthenticatedShellHistoryRoute
-  AuthenticatedShellRecommendationsRoute: typeof AuthenticatedShellRecommendationsRoute
-  AuthenticatedShellSettingsRoute: typeof AuthenticatedShellSettingsRoute
+interface ShellRouteChildren {
+  ShellAnalyticsRoute: typeof ShellAnalyticsRoute
+  ShellDashboardRoute: typeof ShellDashboardRoute
+  ShellExerciseRoute: typeof ShellExerciseRoute
+  ShellFoodRoute: typeof ShellFoodRoute
+  ShellHistoryRoute: typeof ShellHistoryRoute
+  ShellRecommendationsRoute: typeof ShellRecommendationsRoute
+  ShellSettingsRoute: typeof ShellSettingsRoute
 }
 
-const AuthenticatedShellRouteChildren: AuthenticatedShellRouteChildren = {
-  AuthenticatedShellAnalyticsRoute: AuthenticatedShellAnalyticsRoute,
-  AuthenticatedShellDashboardRoute: AuthenticatedShellDashboardRoute,
-  AuthenticatedShellExerciseRoute: AuthenticatedShellExerciseRoute,
-  AuthenticatedShellFoodRoute: AuthenticatedShellFoodRoute,
-  AuthenticatedShellHistoryRoute: AuthenticatedShellHistoryRoute,
-  AuthenticatedShellRecommendationsRoute:
-    AuthenticatedShellRecommendationsRoute,
-  AuthenticatedShellSettingsRoute: AuthenticatedShellSettingsRoute,
+const ShellRouteChildren: ShellRouteChildren = {
+  ShellAnalyticsRoute: ShellAnalyticsRoute,
+  ShellDashboardRoute: ShellDashboardRoute,
+  ShellExerciseRoute: ShellExerciseRoute,
+  ShellFoodRoute: ShellFoodRoute,
+  ShellHistoryRoute: ShellHistoryRoute,
+  ShellRecommendationsRoute: ShellRecommendationsRoute,
+  ShellSettingsRoute: ShellSettingsRoute,
 }
 
-const AuthenticatedShellRouteWithChildren =
-  AuthenticatedShellRoute._addFileChildren(AuthenticatedShellRouteChildren)
-
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedShellRoute: typeof AuthenticatedShellRouteWithChildren
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedShellRoute: AuthenticatedShellRouteWithChildren,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
+  ShellRoute: ShellRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

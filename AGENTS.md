@@ -29,9 +29,8 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep the existing screen store as the UI adapter; authenticated writes use the owner-scoped transactional database function and Cloud reads, so every screen shares durable records without a redesign.
-- Namespace legacy imports and retain their browser backup; both the Cloud import marker and device ownership claim prevent duplicate or cross-account imports.
-- Use the supported Gemini Flash model through authenticated server functions and the installed AI Gateway SDK, with JSON-only responses validated by Zod; the strict provider schema request was rejected, and reference nutrition and MET calculations remain outside the model.
-- Put the existing app shell beneath the client-only authenticated layout; public welcome and sign-in routes never load private records.
+- Keep the existing screen store as the UI adapter; food, activity, profile, history, and settings persist privately in each browser's localStorage without accounts or sessions. Use Cloud only for operations that genuinely support unauthenticated access.
+- Put the existing app shell beneath the public client-only `_shell` layout; Get Started and every dashboard URL open directly, and no authentication routes, guards, redirects, or controls remain.
+- Use the supported Gemini Flash model through validated public server functions and the installed AI Gateway SDK, with bounded inputs and JSON-only responses validated by Zod; reference nutrition and MET calculations remain outside the model.
 - Keep interface translations in the static copy dictionary, separate from user records; recommendation language independently scopes generation, cache and speech.
-- Build recommendation daily summaries deterministically from owner-scoped Cloud reads and validate generated script before display; model output never supplies nutrition calculations.
+- Build recommendation daily summaries deterministically from validated local-record payloads and validate generated script before display; model output never supplies nutrition calculations.

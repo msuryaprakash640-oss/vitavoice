@@ -13,9 +13,8 @@ import { detectMealType, extractFoods } from "@/lib/nutrition";
 import { pageHead } from "@/lib/head";
 import { useServerFn } from '@tanstack/react-start';
 import { extractDescription } from '@/lib/ai.functions';
-import { useCloudStatus } from '@/lib/store';
 
-export const Route = createFileRoute("/_authenticated/_shell/food")({
+export const Route = createFileRoute("/_shell/food")({
   head: pageHead("Food Tracker", "Log meals by voice or text in English, Tamil or Hindi."),
   component: FoodPage,
 });
@@ -30,7 +29,6 @@ const EXAMPLES = {
 function FoodPage() {
   const tx = useText();
   const extract = useServerFn(extractDescription);
-  const cloud = useCloudStatus();
   const { profile } = useAppState();
   const { t } = useT();
   const nav = useNavigate();
@@ -48,7 +46,7 @@ function FoodPage() {
     setSource(text); setPhase("processing"); setNoMatch(false);
     setClarification(''); setStep(0);
     try {
-      const result = await extract({ data: { text, language: lang, kind: 'food' } });
+      const result = await extract({ data: { text, language: lang, kind: 'food', weightKg: profile.weightKg } });
       if (result.clarification) { setClarification(result.clarification); setPhase('input'); return; }
       setType(result.mealType ?? detectMealType(text));
       setItems(result.items); setNoMatch(result.items.length === 0); setPhase('confirm');
@@ -83,7 +81,7 @@ function FoodPage() {
           <p className="mt-3 text-xs text-muted-foreground">{tx("Nutrition uses reference values per standard serving and is an estimate. Unknown foods or unmatched units have no nutrition estimate.")}</p>
           <div className="mt-6 flex justify-end gap-2">
             <Button variant="outline" className="rounded-xl" onClick={() => setPhase("input")}><X /> {tx("Cancel")}</Button>
-            <Button className="rounded-xl px-5" disabled={cloud.saving || items.filter((i) => i.name.trim()).length === 0 || items.some(i => !Number.isFinite(i.qty) || i.qty <= 0)} onClick={async () => {
+            <Button className="rounded-xl px-5" disabled={items.filter((i) => i.name.trim()).length === 0 || items.some(i => !Number.isFinite(i.qty) || i.qty <= 0)} onClick={async () => {
               const saved = await actions.saveMeal({ id: uid(), date: todayISO(), time: nowTime(), type, items: items.filter((i) => i.name.trim()), sourceTranscript: source });
               if (!saved) return;
               toast.success(tx("Meal saved"), { description: tx("Your dashboard and history are updated.") });

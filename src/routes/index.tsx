@@ -72,7 +72,7 @@ function Welcome() {
                 </button>
               ))}
             </div>
-            <Button size="lg" className="mt-8 h-12 rounded-xl px-7 text-base" onClick={() => { nav({ to: "/auth" }); }}>
+            <Button size="lg" className="mt-8 h-12 rounded-xl px-7 text-base" onClick={() => { nav({ to: "/dashboard" }); }}>
               {translate(lang, "getStarted")} <ArrowRight />
             </Button>
           </motion.div>

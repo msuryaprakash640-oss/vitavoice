@@ -10,7 +10,7 @@ import { Card, SectionTitle, LanguageSelector } from "@/components/vv/ui";
 import { actions, useHydratedState, type Profile } from "@/lib/store";
 import { pageHead } from "@/lib/head";
 
-export const Route = createFileRoute("/_authenticated/_shell/settings")({
+export const Route = createFileRoute("/_shell/settings")({
   head: pageHead("Settings", "Edit your profile, languages, daily goals and speech preferences."),
   component: SettingsPage,
 });
@@ -54,7 +54,7 @@ function SettingsPage() {
           <F label={tx("Exercise (min/day)")}><Input type="number" value={p.goals.exerciseMin} onChange={(e) => goal("exerciseMin", e.target.value)} /></F>
         </div>
       </Card>
-      <div className="flex justify-end"><Button className="h-11 rounded-xl px-6" onClick={async () => { if (await actions.updateProfile({ ...p, onboarded: true })) toast.success(tx("Settings saved to Cloud")); }}><Save /> {tx("Save changes")}</Button></div>
+      <div className="flex justify-end"><Button className="h-11 rounded-xl px-6" onClick={async () => { if (await actions.updateProfile({ ...p, onboarded: true })) toast.success(tx("Settings saved on this device")); }}><Save /> {tx("Save changes")}</Button></div>
       <Card delay={0.15}>
         <SectionTitle title={tx("Sample data")} sub={tx("Demo records for previewing the app. They're labelled “Sample” everywhere.")} />
         <div className="flex flex-wrap items-center gap-3">

@@ -100,10 +100,6 @@ export const UI_COPY: Record<string, { ta: string; hi: string }> = {
     "ta": "பரிந்துரையின் மொழியை உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயலுங்கள்.",
     "hi": "सुझाव की भाषा सत्यापित नहीं हो सकी। फिर कोशिश करें।"
   },
-  "Cloud save failed. Your input is still here; please try again.": {
-    "ta": "Cloud சேமிப்பு தோல்வியடைந்தது. உங்கள் உள்ளீடு இங்கே உள்ளது; மீண்டும் முயலுங்கள்.",
-    "hi": "Cloud में सहेजना विफल हुआ। आपकी जानकारी यहीं है; फिर कोशिश करें।"
-  },
   "Your profile": {
     "ta": "உங்கள் சுயவிவரம்",
     "hi": "आपकी प्रोफ़ाइल"
@@ -112,73 +108,9 @@ export const UI_COPY: Record<string, { ta: string; hi: string }> = {
     "ta": "உங்கள் எடையைச் சேருங்கள்",
     "hi": "अपना वज़न जोड़ें"
   },
-  "Sign out": {
-    "ta": "வெளியேறு",
-    "hi": "साइन आउट"
-  },
   "Profile": {
     "ta": "சுயவிவரம்",
     "hi": "प्रोफ़ाइल"
-  },
-  "Loading your Cloud records…": {
-    "ta": "உங்கள் Cloud பதிவுகள் ஏற்றப்படுகின்றன…",
-    "hi": "आपके Cloud रिकॉर्ड लोड हो रहे हैं…"
-  },
-  "Your Cloud records couldn’t load. Your saved data has not been changed.": {
-    "ta": "உங்கள் Cloud பதிவுகளை ஏற்ற முடியவில்லை. சேமித்த தரவு மாற்றப்படவில்லை.",
-    "hi": "आपके Cloud रिकॉर्ड लोड नहीं हो सके। सहेजी जानकारी बदली नहीं गई है।"
-  },
-  "Create your account": {
-    "ta": "உங்கள் கணக்கை உருவாக்குங்கள்",
-    "hi": "अपना खाता बनाएँ"
-  },
-  "Welcome back": {
-    "ta": "மீண்டும் வரவேற்கிறோம்",
-    "hi": "वापस स्वागत है"
-  },
-  "Continue with Google": {
-    "ta": "Google மூலம் தொடருங்கள்",
-    "hi": "Google से जारी रखें"
-  },
-  "Continue with Lovable": {
-    "ta": "Lovable மூலம் தொடருங்கள்",
-    "hi": "Lovable से जारी रखें"
-  },
-  "Email": {
-    "ta": "மின்னஞ்சல்",
-    "hi": "ईमेल"
-  },
-  "Password": {
-    "ta": "கடவுச்சொல்",
-    "hi": "पासवर्ड"
-  },
-  "Please wait…": {
-    "ta": "காத்திருக்கவும்…",
-    "hi": "कृपया प्रतीक्षा करें…"
-  },
-  "Create account": {
-    "ta": "கணக்கை உருவாக்கு",
-    "hi": "खाता बनाएँ"
-  },
-  "Sign in": {
-    "ta": "உள்நுழை",
-    "hi": "साइन इन"
-  },
-  "Already have an account? Sign in": {
-    "ta": "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையுங்கள்",
-    "hi": "पहले से खाता है? साइन इन करें"
-  },
-  "New to VitaVoice? Create an account": {
-    "ta": "VitaVoice-க்கு புதியவரா? கணக்கை உருவாக்குங்கள்",
-    "hi": "VitaVoice पर नए हैं? खाता बनाएँ"
-  },
-  "Check your email to confirm your account, then sign in.": {
-    "ta": "கணக்கை உறுதிப்படுத்த மின்னஞ்சலைப் பாருங்கள், பின்னர் உள்நுழையுங்கள்.",
-    "hi": "खाता पुष्टि करने के लिए ईमेल देखें, फिर साइन इन करें।"
-  },
-  "Unable to sign in. Please try again.": {
-    "ta": "உள்நுழைய முடியவில்லை. மீண்டும் முயலுங்கள்.",
-    "hi": "साइन इन नहीं हो सका। फिर कोशिश करें।"
   },
   "Weight is used for exercise calorie estimates. Leave blank if you prefer — we won't assume it.": {
     "ta": "உடற்பயிற்சியின் கலோரி மதிப்பீட்டிற்கு எடை பயன்படும். விரும்பினால் காலியாக விடுங்கள்; நாங்கள் ஊகிக்க மாட்டோம்.",
@@ -248,9 +180,9 @@ export const UI_COPY: Record<string, { ta: string; hi: string }> = {
     "ta": "மாற்றங்களைச் சேமி",
     "hi": "बदलाव सहेजें"
   },
-  "Settings saved to Cloud": {
-    "ta": "அமைப்புகள் Cloud-இல் சேமிக்கப்பட்டன",
-    "hi": "सेटिंग्स Cloud में सहेजी गईं"
+  "Settings saved on this device": {
+    "ta": "அமைப்புகள் இந்தச் சாதனத்தில் சேமிக்கப்பட்டன",
+    "hi": "सेटिंग्स इस डिवाइस पर सहेजी गईं"
   },
   "Sample data": {
     "ta": "மாதிரித் தரவு",

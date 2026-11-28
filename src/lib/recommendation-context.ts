@@ -1,8 +1,9 @@
 import type { Lang } from './i18n';
 import type { Rec } from './recommendations';
+import type { Activity, FoodItem, State } from './store';
 
-type SavedMeal = { meal_date: string; meal_items: { calories: number | null; protein: number | null; carbs: number | null; fat: number | null; fiber: number | null }[] };
-type SavedActivity = { activity_date: string; duration_min: number; calories: number | null };
+type SavedMeal = { date: string; items: Pick<FoodItem, 'calories' | 'protein' | 'carbs' | 'fat' | 'fiber'>[] };
+type SavedActivity = Pick<Activity, 'date' | 'durationMin' | 'calories'>;
 
 export function nutritionSummaries(meals: SavedMeal[], activities: SavedActivity[]) {
   const days = new Map<string, { date: string; calories: number; protein: number; carbs: number; fat: number; fiber: number; unknownItems: number; exerciseMinutes: number; burnedCalories: number }>();
@@ -12,14 +13,35 @@ export function nutritionSummaries(meals: SavedMeal[], activities: SavedActivity
     return value;
   };
   for (const meal of meals) {
-    const total = day(meal.meal_date);
-    for (const item of meal.meal_items) {
+    const total = day(meal.date);
+    for (const item of meal.items) {
       if (item.calories === null) { total.unknownItems++; continue; }
       for (const key of ['calories', 'protein', 'carbs', 'fat', 'fiber'] as const) total[key] += item[key] ?? 0;
     }
   }
-  for (const activity of activities) { const total = day(activity.activity_date); total.exerciseMinutes += activity.duration_min; total.burnedCalories += activity.calories ?? 0; }
+  for (const activity of activities) { const total = day(activity.date); total.exerciseMinutes += activity.durationMin; total.burnedCalories += activity.calories ?? 0; }
   return [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function buildRecommendationInput(state: State, language: Lang, today: string) {
+  const start = new Date(`${today}T12:00:00Z`);
+  start.setUTCDate(start.getUTCDate() - 29);
+  const from = start.toISOString().slice(0, 10);
+  const inRange = (date: string) => date >= from && date <= today;
+  const meals = state.meals.filter(meal => !meal.sample && inRange(meal.date)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 500).map(meal => ({
+    date: meal.date,
+    type: meal.type,
+    items: meal.items.map(item => ({ name: item.name, qty: item.qty, unit: item.unit, calories: item.calories, protein: item.protein, carbs: item.carbs, fat: item.fat, fiber: item.fiber })),
+  }));
+  const activities = state.activities.filter(activity => !activity.sample && inRange(activity.date)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 500).map(activity => ({
+    date: activity.date,
+    type: activity.type,
+    durationMin: activity.durationMin,
+    distanceKm: activity.distanceKm,
+    intensity: activity.intensity,
+    calories: activity.calories,
+  }));
+  return { language, today, profile: { weightKg: state.profile.weightKg, goals: state.profile.goals }, meals, activities };
 }
 
 export function recommendationInstructions(language: Lang, today: string) {
@@ -28,7 +50,7 @@ export function recommendationInstructions(language: Lang, today: string) {
 }
 
 export function validateRecommendationLanguage(recs: Rec[], language: Lang) {
-  if (language === 'en') return recs.every(r => [r.title, r.text, r.reason, r.action].every(value => /[A-Za-z]/u.test(value) && !/[\u0B80-\u0BFF\u0900-\u097F]/u.test(value)));
+  if (language === 'en') return recs.every(rec => [rec.title, rec.text, rec.reason, rec.action].every(value => /[A-Za-z]/u.test(value) && !/[\u0B80-\u0BFF\u0900-\u097F]/u.test(value)));
   const script = language === 'ta' ? /[\u0B80-\u0BFF]/u : /[\u0900-\u097F]/u;
-  return recs.every(r => [r.title, r.text, r.reason, r.action].every(value => script.test(value)));
+  return recs.every(rec => [rec.title, rec.text, rec.reason, rec.action].every(value => script.test(value)));
 }

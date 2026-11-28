@@ -7,7 +7,7 @@ import { Card, SectionTitle, Segmented, EmptyState } from "@/components/vv/ui";
 import { dayTotals, toISO, useHydratedState } from "@/lib/store";
 import { pageHead } from "@/lib/head";
 
-export const Route = createFileRoute("/_authenticated/_shell/analytics")({
+export const Route = createFileRoute("/_shell/analytics")({
   head: pageHead("Analytics", "Weekly and monthly charts of your nutrition and activity."),
   component: AnalyticsPage,
 });

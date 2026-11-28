@@ -8,7 +8,7 @@ import { useT } from "@/lib/i18n";
 import { dayTotals, todayISO, useHydratedState } from "@/lib/store";
 import { pageHead } from "@/lib/head";
 
-export const Route = createFileRoute("/_authenticated/_shell/dashboard")({
+export const Route = createFileRoute("/_shell/dashboard")({
   head: pageHead("Dashboard", "Today's calories, protein, meals and activity at a glance."),
   component: Dashboard,
 });

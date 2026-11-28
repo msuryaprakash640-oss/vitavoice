@@ -1,13 +1,10 @@
 import { useText } from "@/lib/i18n";
-import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { Button } from '@/components/ui/button';
+import { Link, Outlet, useLocation } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Activity, BarChart3, CalendarDays, LayoutDashboard, Settings, Sparkles, Utensils } from "lucide-react";
 import type { ReactNode } from "react";
 import { useT, type TKey } from "@/lib/i18n";
-import { useHydratedState, actions, useCloudStatus, connectCloud, disconnectCloud } from "@/lib/store";
+import { useHydratedState, actions } from "@/lib/store";
 import { LanguageSelector } from "./ui";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
@@ -31,15 +28,7 @@ export function AppShell() {
   const { pathname } = useLocation();
   const { t, lang } = useT();
   const { profile } = useHydratedState();
-  const cloud = useCloudStatus();
-  const queryClient = useQueryClient();
-  const navigate = useNavigate();
-  async function signOut() {
-    await queryClient.cancelQueries(); queryClient.clear();
-    await supabase.auth.signOut(); disconnectCloud();
-    await navigate({ to: '/auth', replace: true });
-  }
-  const current = NAV.find((n) => pathname.startsWith(n.to)) ?? NAV[0];
+  const current = NAV.find((item) => pathname.startsWith(item.to)) ?? NAV[0];
   const date = new Date().toLocaleDateString(lang === "ta" ? "ta-IN" : lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" });
 
   return (
@@ -47,13 +36,13 @@ export function AppShell() {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
         <div className="px-6 py-6"><Logo /></div>
         <nav className="flex-1 space-y-1 px-3" aria-label="Main">
-          {NAV.map((n) => {
-            const active = pathname.startsWith(n.to);
+          {NAV.map((item) => {
+            const active = pathname.startsWith(item.to);
             return (
-              <Link key={n.to} to={n.to} className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+              <Link key={item.to} to={item.to} className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                 active ? "text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
                 {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-sidebar-accent" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-                <n.icon className="relative size-[18px]" /><span className="relative">{t(n.key)}</span>
+                <item.icon className="relative size-[18px]" /><span className="relative">{t(item.key)}</span>
               </Link>
             );
           })}
@@ -76,9 +65,8 @@ export function AppShell() {
               <p className="hidden text-xs text-muted-foreground lg:block">{date}</p>
             </div>
             <div className="flex items-center gap-3">
-              <LanguageSelector value={profile.language} onChange={(l) => actions.updateProfile({ language: l })} />
+              <LanguageSelector value={profile.language} onChange={(language) => actions.updateProfile({ language })} />
               <Link to="/settings" aria-label={tx("Profile")} className="hidden sm:block"><Avatar name={profile.name} /></Link>
-              <Button variant="ghost" size="sm" onClick={signOut}>{tx("Sign out")}</Button>
             </div>
           </div>
         </header>
@@ -87,21 +75,21 @@ export function AppShell() {
             <h1 className="text-2xl font-semibold text-foreground">{t(current.key)}</h1>
             <p className="text-xs text-muted-foreground">{date}</p>
           </div>
-          {cloud.loading ? <p role="status" className="py-10 text-center text-muted-foreground">{tx("Loading your Cloud records…")}</p> : cloud.error ? <div role="alert" className="space-y-3 py-10 text-center"><p>{tx("Your Cloud records couldn’t load. Your saved data has not been changed.")}</p><Button onClick={async () => { const { data } = await supabase.auth.getUser(); if (data.user) await connectCloud(data.user.id); }}>{tx("Try again")}</Button></div> : <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait">
             <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
               <Outlet />
             </motion.div>
-          </AnimatePresence>}
+          </AnimatePresence>
         </main>
       </div>
 
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur lg:hidden" aria-label="Mobile">
         <div className="mx-auto flex max-w-lg justify-between px-2 pb-[env(safe-area-inset-bottom)]">
-          {NAV.map((n) => {
-            const active = pathname.startsWith(n.to);
+          {NAV.map((item) => {
+            const active = pathname.startsWith(item.to);
             return (
-              <Link key={n.to} to={n.to} aria-label={t(n.key)} className={cn("flex flex-1 flex-col items-center gap-1 py-2.5 text-[10px] font-medium", active ? "text-primary" : "text-muted-foreground")}>
-                <n.icon className="size-5" /><span className="max-w-full truncate px-0.5">{t(n.key).split(" ")[0]}</span>
+              <Link key={item.to} to={item.to} aria-label={t(item.key)} className={cn("flex flex-1 flex-col items-center gap-1 py-2.5 text-[10px] font-medium", active ? "text-primary" : "text-muted-foreground")}>
+                <item.icon className="size-5" /><span className="max-w-full truncate px-0.5">{t(item.key).split(" ")[0]}</span>
               </Link>
             );
           })}

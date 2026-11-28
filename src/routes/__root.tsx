@@ -14,8 +14,6 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { supabase } from '@/integrations/supabase/client';
-import { connectCloud, disconnectCloud } from '@/lib/store';
 
 function NotFoundComponent() {
   const tx = useText();
@@ -128,30 +126,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
-  useEffect(() => {
-    let current: string | null = null;
-    let active = true;
-    const apply = (id: string | null) => {
-      if (!active) return;
-      if (id === current && id !== null) return;
-      current = id;
-      if (id) void connectCloud(id);
-      else disconnectCloud();
-    };
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
-      queueMicrotask(() => {
-        if (!active) return;
-        apply(session?.user.id ?? null);
-        void router.invalidate();
-        if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
-        else { queryClient.clear(); void router.navigate({ to: '/auth', replace: true }); }
-      });
-    });
-    void supabase.auth.getUser().then(({ data }) => apply(data.user?.id ?? null));
-    return () => { active = false; subscription.unsubscribe(); };
-  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

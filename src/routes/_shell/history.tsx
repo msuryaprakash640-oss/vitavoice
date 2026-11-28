@@ -9,7 +9,7 @@ import { dayTotals, toISO, todayISO, useHydratedState } from "@/lib/store";
 import { pageHead } from "@/lib/head";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/_shell/history")({
+export const Route = createFileRoute("/_shell/history")({
   head: pageHead("History", "Browse and edit your daily food and exercise records by date."),
   component: HistoryPage,
 });

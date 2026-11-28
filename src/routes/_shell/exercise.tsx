@@ -14,9 +14,8 @@ import { ACTIVITY_META, caloriesFor, extractActivities, newActivity } from "@/li
 import { pageHead } from "@/lib/head";
 import { useServerFn } from '@tanstack/react-start';
 import { extractDescription } from '@/lib/ai.functions';
-import { useCloudStatus } from '@/lib/store';
 
-export const Route = createFileRoute("/_authenticated/_shell/exercise")({
+export const Route = createFileRoute("/_shell/exercise")({
   head: pageHead("Exercise Tracker", "Record walks, runs and workouts with MET-based calorie estimates."),
   component: ExercisePage,
 });
@@ -27,7 +26,6 @@ const EXAMPLES = { en: "I walked for 30 minutes and ran for 20 minutes.", ta: "�
 function ExercisePage() {
   const tx = useText();
   const extract = useServerFn(extractDescription);
-  const cloud = useCloudStatus();
   const [clarification, setClarification] = useState('');
   const [source, setSource] = useState('');
   const s = useAppState();
@@ -54,7 +52,7 @@ function ExercisePage() {
     setSource(text); setPhase("processing");
     setClarification(''); setStep(0);
     try {
-      const result = await extract({ data: { text, language: lang, kind: 'exercise' } });
+      const result = await extract({ data: { text, language: lang, kind: 'exercise', weightKg: w } });
       if (result.clarification) { setClarification(result.clarification); setPhase('input'); return; }
       setDraft(result.activities); setPhase('confirm');
     } catch (e) { toast.error(e instanceof Error ? tx(e.message) : 'Unable to analyse this activity.'); setPhase('input'); }
@@ -121,7 +119,7 @@ function ExercisePage() {
             <p className="mt-3 text-xs text-muted-foreground">MET × 3.5 × {w ?? "?"} kg / 200 × {tx("Minutes")}</p>
             <div className="mt-6 flex justify-end gap-2">
               <Button variant="outline" className="rounded-xl" onClick={() => setPhase("input")}><X /> {tx("Cancel")}</Button>
-              <Button className="rounded-xl px-5" disabled={cloud.saving || draft.length === 0 || draft.some(a => !Number.isFinite(a.durationMin) || a.durationMin <= 0)} onClick={async () => { if (!await actions.saveActivities(draft)) return; toast.success(tx("Activity saved")); setDraft([]); setPhase("input"); }}><Save /> {tx("Save Activity")}</Button>
+              <Button className="rounded-xl px-5" disabled={draft.length === 0 || draft.some(a => !Number.isFinite(a.durationMin) || a.durationMin <= 0)} onClick={async () => { if (!await actions.saveActivities(draft)) return; toast.success(tx("Activity saved")); setDraft([]); setPhase("input"); }}><Save /> {tx("Save Activity")}</Button>
             </div>
           </Card>
         )}

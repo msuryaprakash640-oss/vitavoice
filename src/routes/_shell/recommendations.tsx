@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { Activity, CalendarRange, Pause, Play, RotateCcw, Salad, Sparkles, Square, Sun, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, SectionTitle, LanguageSelector, EmptyState, Segmented } from "@/components/vv/ui";
-import { useHydratedState, actions, currentCloudUser } from "@/lib/store";
+import { useHydratedState, actions } from "@/lib/store";
+import { buildRecommendationInput } from "@/lib/recommendation-context";
 import { type Rec, type RecCategory } from "@/lib/recommendations";
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -15,7 +16,7 @@ import { speechCode } from "@/lib/i18n";
 import { useSpeechSynthesis } from "@/lib/speech";
 import { pageHead } from "@/lib/head";
 
-export const Route = createFileRoute("/_authenticated/_shell/recommendations")({
+export const Route = createFileRoute("/_shell/recommendations")({
   head: pageHead("AI Recommendations", "Personal nutrition and exercise insights you can read or listen to."),
   component: RecsPage,
 });
@@ -29,7 +30,8 @@ function RecsPage() {
   const tx = useText(lang);
   const date = todayISO();
   const fetchRecommendations = useServerFn(getRecommendations);
-  const query = useQuery({ queryKey: ['recommendations', currentCloudUser(), date, lang, s.meals.filter(m => !m.sample), s.activities.filter(a => !a.sample), s.profile.goals, s.profile.weightKg], queryFn: () => fetchRecommendations({ data: { language: lang, today: date } }), enabled: s.ready, staleTime: 300000, retry: false, refetchOnWindowFocus: false });
+  const input = buildRecommendationInput(s, lang, date);
+  const query = useQuery({ queryKey: ['recommendations', input], queryFn: () => fetchRecommendations({ data: input }), enabled: s.ready, staleTime: 300000, retry: false, refetchOnWindowFocus: false });
   const recs = query.data ?? [];
   const tts = useSpeechSynthesis(speechCode(lang));
   const [filter, setFilter] = useState<"all" | RecCategory>("all");
