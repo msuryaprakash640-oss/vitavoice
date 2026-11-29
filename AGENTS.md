@@ -34,3 +34,4 @@ use the editor.
 - Use the supported Gemini Flash model through validated public server functions and the installed AI Gateway SDK, with bounded inputs and JSON-only responses validated by Zod; reference nutrition and MET calculations remain outside the model.
 - Keep interface translations in the static copy dictionary, separate from user records; recommendation language independently scopes generation, cache and speech.
 - Build recommendation daily summaries deterministically from validated local-record payloads and validate generated script before display; model output never supplies nutrition calculations.
+- Keep Docker deployment isolated in configuration: select Nitro's node-server preset at container build time and inject private credentials only at runtime, so managed deployment and application behavior remain unchanged.

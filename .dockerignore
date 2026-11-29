@@ -1,0 +1,49 @@
+# Credentials must never enter the build context, including intermediate stages.
+.env
+.env.*
+**/.env
+**/.env.*
+.dev.vars
+**/.dev.vars
+*.pem
+*.key
+**/*.pem
+**/*.key
+
+# Repository metadata and local/editor caches.
+.git
+**/.git
+.jj
+.lovable
+.oj-cache
+.vscode
+.idea
+.DS_Store
+
+# Install and build inside the container, never copy host artifacts.
+node_modules
+**/node_modules
+dist
+dist-ssr
+.output
+.nitro
+.tanstack
+.vinxi
+.wrangler
+coverage
+playwright-report
+test-results
+logs
+*.log
+*.tsbuildinfo
+
+# Deployment instructions and unrelated development assets.
+Dockerfile
+docker-compose.yml
+DOCKER.md
+README.md
+AGENTS.md
+roadmap.md
+src/test
+supabase
+drizzle

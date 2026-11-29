@@ -1,4 +1,12 @@
-# VitaVoice: expand the Indian food catalogue
+# VitaVoice tasks
+
+## Docker preparation
+
+- [x] Inspect the actual framework, scripts, production target, and environment handling.
+- [x] Add Dockerfile, build-context exclusions, Compose configuration, and safe environment documentation without rebuilding or changing application code.
+- [x] Statically validate Compose, public-only build arguments, port/startup, and secret exclusions; document that container execution remains unverified because Docker is unavailable and no rebuild was requested.
+
+## Indian food catalogue (previous request, deferred while preparing Docker)
 
 Preserve existing entries, nutrition calculations, AI extraction, manual logging, local storage, languages, and UI.
 
